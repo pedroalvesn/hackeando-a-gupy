@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackeando a Gupy</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Títulos) e Inter (Corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+
+    <!-- Estilos Customizados para Aparência de Documento PDF e Impressão -->
+    <link rel="stylesheet" href="../css/resumo-de-aula.css">
+</head>
+<body id="topo" class="font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- =================================================================== -->
+    <!-- CONTAINER DO DOCUMENTO (Estilo Folha A4 Premium)                    -->
+    <!-- =================================================================== -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6">
+        <article class="document-sheet bg-white border-x border-slate-200/80 overflow-hidden">
+
+            <!-- =============================================================== -->
+            <!-- 2. CAPA / CABEÇALHO EDITORIAL                                   -->
+            <!-- =============================================================== -->
+            <section class="relative px-6 sm:px-12 pt-10 sm:pt-14 pb-10 border-b border-slate-100 bg-gradient-to-b from-slate-50/70 to-white">
+                <!-- Badge Superior -->
+                <!-- <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-royal text-[11px] font-bold tracking-wider uppercase mb-5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-royal"></span>
+                    RESUMO DE AULA • GUIA ESTRATÉGICO
+                </div> -->
+
+                <!-- Título Principal -->
+                <h1 class="font-display text-3xl sm:text-4xl md:text-[2.6rem] font-extrabold text-slateDeep leading-[1.15] tracking-tight mb-4">
+                    Hackeando a Gupy
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6">
+                    Os bastidores do algoritmo por trás da plataforma de recrutamento mais utilizada do Brasil e o passo a passo prático para colocar seu perfil no topo do ranking dos recrutadores.
+                </p>
+
+                <!-- Metadados Discretos -->
+                <!-- <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-slate-400 mb-8">
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Baseado em insights de bastidores de RH
+                    </span>
+                    <span class="hidden sm:inline text-slate-300">•</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Foco: Recolocação & Otimização ATS
+                    </span>
+                </div> -->
+
+                <!-- Faixa com 3 Métricas / Destaques Visuais -->
+                <!-- <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100/80 text-royal flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl text-slateDeep">+100 Critérios</div>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-snug">Analisados pela IA da Gupy para gerar sua pontuação</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl text-slateDeep">6 Pilares Práticos</div>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-snug">Passo a passo cirúrgico para otimizar sua candidatura</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl text-slateDeep">2 Portas</div>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-snug">Vencer o Algoritmo (Porta 1) e a Entrevista (Porta 2)</p>
+                        </div>
+                    </div>
+                </div> -->
+            </section>
+
+            <!-- CORPO DO DOCUMENTO -->
+            <div class="px-6 sm:px-12 py-10 space-y-14">
+
+                <!-- =========================================================== -->
+                <!-- 3. SEÇÃO 1 — POR QUE AS EMPRESAS USAM IA NO RECRUTAMENTO?   -->
+                <!-- =========================================================== -->
+                <section class="avoid-break">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-royal">Seção 01</span>
+                        <div class="h-px flex-1 bg-slate-200"></div>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateDeep mb-3">
+                        Por que as empresas usam IA no recrutamento?
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                        A Gupy é hoje a plataforma de vagas mais conhecida e utilizada no Brasil. Em vez de lutar contra a plataforma ou reclamar dos filtros automáticos, o segredo dos candidatos aprovados é entender como a engrenagem funciona e usar o algoritmo a seu favor. Hoje, as empresas adotam inteligência artificial por quatro motivos centrais:
+                    </p>
+
+                    <!-- Grid 2x2 Elegante -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-200 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display font-bold text-slateDeep text-base">Velocidade</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Processos seletivos muito mais rápidos: etapas de triagem que antes levavam até <strong>2 semanas</strong> passam a acontecer em apenas <strong>2 dias</strong>.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-200 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display font-bold text-slateDeep text-base">Eficiência do RH</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Recrutadores deixam de perder horas em tarefas operacionais e repetitivas para focar na parte estratégica e verdadeiramente humana das entrevistas.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-200 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display font-bold text-slateDeep text-base">Menor Viés Inconsciente</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                A IA reduz vieses humanos inconscientes (como afinidade pessoal, gostos parecidos ou aparência), tornando a triagem inicial mais padronizada e assertiva.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-blue-200 transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display font-bold text-slateDeep text-base">Redução de Custos</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Menor investimento operacional em grandes equipes de triagem manual, alinhado à meta global das empresas de otimizar tempo e recursos.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================== -->
+                <!-- 4. SEÇÃO 2 — BASTIDORES: COMO FUNCIONA O ALGORITMO DA GUPY  -->
+                <!-- =========================================================== -->
+                <section id="algoritmo" class="scroll-mt-24">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-royal">Seção 02</span>
+                        <div class="h-px flex-1 bg-slate-200"></div>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateDeep mb-3">
+                        Como funciona o algoritmo da Gupy
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                        A inteligência artificial da Gupy combina modelos estatísticos de <strong>Machine Learning</strong> e <strong>Deep Learning</strong> treinados com milhões de dados. O objetivo principal é cruzar a descrição da vaga com todos os perfis inscritos e entregar ao recrutador um <strong>ranking ordenado por aderência</strong>.
+                    </p>
+
+                    <!-- Diagrama Visual de Fluxo Horizontal -->
+                    <div class="avoid-break bg-slate-50 border border-slate-200/80 rounded-2xl p-5 sm:p-6 mb-6">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-4 text-center sm:text-left">
+                            Fluxo de Triagem da Inteligência Artificial
+                        </div>
+                        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+                            <!-- Etapa 1 -->
+                            <div class="flex-1 bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                                <div class="text-[10px] font-bold text-royal uppercase mb-1">Entrada</div>
+                                <div class="text-xs font-semibold text-slateDeep leading-snug">Descrição da Vaga + Seu Perfil</div>
+                            </div>
+                            <!-- Seta -->
+                            <div class="flex justify-center text-slate-400 shrink-0 rotate-90 md:rotate-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                            <!-- Etapa 2 -->
+                            <div class="flex-1 bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                                <div class="text-[10px] font-bold text-royal uppercase mb-1">Motor IA</div>
+                                <div class="text-xs font-semibold text-slateDeep leading-snug">Machine Learning & Deep Learning</div>
+                            </div>
+                            <!-- Seta -->
+                            <div class="flex justify-center text-slate-400 shrink-0 rotate-90 md:rotate-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                            <!-- Etapa 3 -->
+                            <div class="flex-1 bg-white border border-slate-200 rounded-xl p-3 text-center shadow-sm">
+                                <div class="text-[10px] font-bold text-royal uppercase mb-1">Análise</div>
+                                <div class="text-xs font-semibold text-slateDeep leading-snug">Cruzamento de +100 Critérios</div>
+                            </div>
+                            <!-- Seta -->
+                            <div class="flex justify-center text-slate-400 shrink-0 rotate-90 md:rotate-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                            <!-- Etapa 4 -->
+                            <div class="flex-1 bg-blue-50 border border-blue-200 rounded-xl p-3 text-center shadow-sm">
+                                <div class="text-[10px] font-bold text-royal uppercase mb-1">Ordenação</div>
+                                <div class="text-xs font-semibold text-blue-950 leading-snug">Nota Oculta & Ranking</div>
+                            </div>
+                            <!-- Seta -->
+                            <div class="flex justify-center text-slate-400 shrink-0 rotate-90 md:rotate-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                            <!-- Etapa 5 -->
+                            <div class="flex-1 bg-slateDeep text-white rounded-xl p-3 text-center shadow-sm">
+                                <div class="text-[10px] font-bold text-blue-300 uppercase mb-1">Decisão</div>
+                                <div class="text-xs font-semibold leading-snug">Análise do Recrutador</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Os 5 Pilares Técnicos do Robô -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <!-- Pilar 1 -->
+                        <div class="avoid-break p-5 rounded-2xl border border-slate-200/80 bg-white">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 text-royal font-display font-bold text-xs flex items-center justify-center">1</span>
+                                <h3 class="font-display font-bold text-slateDeep text-sm sm:text-base">Similaridade Direta</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                A IA lê a descrição da vaga e o seu perfil buscando <strong>correspondência literal</strong>. Ela não infere "potencial" como um humano: se a vaga pede <em>Gerente de Marketing</em> e seu perfil diz <em>Supervisor de Marketing</em>, você perde pontos.
+                            </p>
+                        </div>
+
+                        <!-- Pilar 2 -->
+                        <div class="avoid-break p-5 rounded-2xl border border-slate-200/80 bg-white">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 text-royal font-display font-bold text-xs flex items-center justify-center">2</span>
+                                <h3 class="font-display font-bold text-slateDeep text-sm sm:text-base">Localização e CEP</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Em vagas presenciais ou híbridas, a distância física (baseada no <strong>CEP cadastrado</strong>) tem peso relevante. Candidatos que moram mais próximos da empresa recebem pontuação maior nesse quesito.
+                            </p>
+                        </div>
+
+                        <!-- Pilar 3 -->
+                        <div class="avoid-break p-5 rounded-2xl border border-slate-200/80 bg-white">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 text-royal font-display font-bold text-xs flex items-center justify-center">3</span>
+                                <h3 class="font-display font-bold text-slateDeep text-sm sm:text-base">Sistema de Pontuação (+100 Critérios)</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                É o coração da Gupy. A nota (oculta para o candidato) pondera experiências, formação acadêmica compatível, habilidades, certificações, idiomas, distância da empresa e indicações internas.
+                            </p>
+                        </div>
+
+                        <!-- Pilar 4 -->
+                        <div class="avoid-break p-5 rounded-2xl border border-slate-200/80 bg-white">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-blue-100 text-royal font-display font-bold text-xs flex items-center justify-center">4</span>
+                                <h3 class="font-display font-bold text-slateDeep text-sm sm:text-base">Testes e Avaliações Estruturadas</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Resultados de testes (lógica ou parceiros externos) e respostas a perguntas fechadas (ex: <em>"Domina Python? Sim/Não"</em>, <em>"Nível de Inglês"</em>) somam ou derrubam diretamente sua posição no ranking.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 5: Box de Destaque Mito vs. Realidade -->
+                    <div class="myth-reality avoid-break rounded-2xl p-5 flex items-start gap-4">
+                        <div class="myth-reality-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-base mb-1">
+                                5. Mito vs. Realidade: Quem realmente decide?
+                            </h3>
+                            <p class="myth-reality-copy text-sm leading-relaxed">
+                                A Gupy <strong>não decide</strong> quem vai para a entrevista — <strong>o recrutador decide</strong>. Porém, em um mercado onde uma vaga recebe centenas ou milhares de inscritos em poucos dias, o recrutador naturalmente prioriza quem está no <strong>topo do ranking</strong>. Sem a técnica certa, mesmo um perfil excelente fica invisível lá embaixo.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================== -->
+                <!-- 5. SEÇÃO 3 — OS 6 PASSOS PRÁTICOS PARA SUBIR NO RANKING     -->
+                <!-- =========================================================== -->
+                <section id="passos" class="scroll-mt-24">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-royal">Seção 03</span>
+                        <div class="h-px flex-1 bg-slate-200"></div>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateDeep mb-2">
+                        Passos práticos para subir no ranking
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
+                        Agora que você conhece as engrenagens, aplique este roteiro objetivo em cada candidatura para maximizar sua aderência ao algoritmo e aos olhos do recrutador.
+                    </p>
+
+                    <div class="space-y-6">
+
+                        <!-- PASSO 1 -->
+                        <div id="foco" class="avoid-break scroll-mt-24 rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    01
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-2">
+                                        Defina um foco claro
+                                    </h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        Na Gupy você possui um <strong>perfil único</strong> usado para todas as vagas. Atirar para todos os lados cria um perfil genérico que perde aderência em tudo. Se tiver dois objetivos (ex: <em>Sênior</em> e <em>Coordenação</em>), escolha o de <strong>maior demanda no mercado</strong> (pesquisando o volume de vagas no LinkedIn), mantenha o foco por cerca de <strong>15 dias</strong> e só depois mude se necessário.
+                                    </p>
+
+                                    <!-- Mini-grid com os 4 Pilares do Foco -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
+                                        <div>
+                                            <span class="text-xs font-bold text-royal uppercase tracking-wide">1. Cultura</span>
+                                            <p class="text-xs text-slate-600 mt-0.5">Escolha empresas alinhadas aos seus valores, desalinhamento reduz suas chances.</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-royal uppercase tracking-wide">2. Desafio</span>
+                                            <p class="text-xs text-slate-600 mt-0.5">Defina cargo e senioridade exatos (Júnior, Pleno, Sênior ou Liderança).</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-royal uppercase tracking-wide">3. Ramo</span>
+                                            <p class="text-xs text-slate-600 mt-0.5">Converse com setores de linguagens parecidas (ex: banco tradicional vs. startup vs. agro).</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-bold text-royal uppercase tracking-wide">4. Financeiro</span>
+                                            <p class="text-xs text-slate-600 mt-0.5">Tenha clareza do seu valor e do salário mínimo aceitável para evitar processos desalinhados.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASSO 2 -->
+                        <div class="avoid-break rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    02
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-3">
+                                        Estruture um perfil objetivo e aderente ao cargo-alvo
+                                    </h3>
+                                    <ul class="space-y-2.5 text-sm text-slate-600 mb-4">
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 shrink-0"></span>
+                                            <span><strong>Informação certeira:</strong> Adapte suas experiências ao cargo-alvo (se busca liderança, destaque liderança de projetos e iniciativas, caso ainda não seja líder).</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 shrink-0"></span>
+                                            <span><strong>Experiências específicas:</strong> Profissionais com 5 a 10+ anos de carreira não devem listar tudo. Estágios antigos ou áreas sem relação confundem a IA e rebaixam sua percepção de senioridade.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-royal mt-2 shrink-0"></span>
+                                            <span><strong>Cursos, Certificações e Idiomas:</strong> Frequentemente subestimados, mas têm <strong>peso alto</strong> no algoritmo. Cadastre todos os cursos relevantes (mesmo online/gratuitos), certificações e idiomas com instituição.</span>
+                                        </li>
+                                    </ul>
+
+                                    <!-- Regra de Ouro -->
+                                    <div class="gold-rule rounded-xl px-4 py-3 text-sm font-medium">
+                                        <span>Regra de ouro:</span> "Para a IA, o que não está escrito não existe. Se a vaga diz A, seu perfil precisa dizer A."
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASSO 3 -->
+                        <div class="avoid-break rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    03
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-2">
+                                        Use o poder da INDICAÇÃO!
+                                    </h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        Ao inserir o e-mail de alguém da empresa na candidatura, a pessoa recebe uma notificação para confirmar e pode deixar um comentário. Candidatos indicados ganham um <strong>sinalizador visual</strong> e costumam ir direto para o <strong>topo do ranking</strong>.
+                                    </p>
+
+                                    <!-- Box Faça vs. Evite -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+                                            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-800 uppercase mb-1.5">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                                </svg>
+                                                O QUE VOCÊ DEVE FAZER
+                                            </div>
+                                            <p class="text-xs text-emerald-950/90 leading-relaxed">
+                                                Indicação não se pede, se constrói. Mapeie líderes, pares e recrutadores da empresa-alvo, interaja e crie relacionamento antes de pedir a indicação.
+                                            </p>
+                                        </div>
+                                        <div class="rounded-xl bg-rose-50/70 border border-rose-200/80 p-4">
+                                            <div class="flex items-center gap-1.5 text-xs font-bold text-rose-800 uppercase mb-1.5">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                                O QUE VOCÊ DEVE EVITAR
+                                            </div>
+                                            <p class="text-xs text-rose-950/90 leading-relaxed">
+                                                Não aborde desconhecidos pedindo favores sem contexto. Isso gera rejeição imediata e um comentário negativo na validação pode te eliminar do processo.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASSO 4 -->
+                        <div class="avoid-break rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    04
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-2">
+                                        Palavras-chave: O idioma da IA
+                                    </h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        As palavras-chave são a linguagem que o algoritmo usa para dar <em>match</em>. Identifique os termos exatos nas responsabilidades e requisitos da vaga e incorpore-os naturalmente no seu perfil (sem mentir e sem copiar e colar a vaga inteira).
+                                    </p>
+
+                                    <!-- Exemplo Visual de Tags -->
+                                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 mb-4">
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                                            Exemplo Prático • Palavras-chave de uma Vaga de Vendas
+                                        </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">Prospecção Ativa</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">Outbound</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">Pipeline</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">CRM</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">HubSpot</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">SPIN Selling</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">BANT</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">Vendas Previsíveis</span>
+                                            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">Metas</span>
+                                        </div>
+                                    </div>
+
+                                    <p class="gold-tip text-xs sm:text-sm rounded-xl px-4 py-2.5">
+                                        <strong>Dica de ouro:</strong> Itens listados como <strong>"Diferencial"</strong> na descrição da vaga, caso você realmente possua, valorizam muito a sua pontuação no ranking.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASSO 5 -->
+                        <div class="avoid-break rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    05
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-2">
+                                        LinkedIn ativo e validado
+                                    </h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                        <strong>A Gupy filtra, mas o LinkedIn decide.</strong> Antes de convidar para uma entrevista, o recrutador quase sempre abre o LinkedIn do candidato para buscar profundidade, contexto e personalidade.
+                                    </p>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Grande parte dos candidatos esquece de preencher esse campo ou coloca um link quebrado/desatualizado. Sempre verifique se a URL está correta e se leva a um perfil completo, estruturado e ativo.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASSO 6 -->
+                        <div class="avoid-break rounded-2xl border border-slate-200/80 p-6 bg-white">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slateDeep text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                                    06
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slateDeep mb-2">
+                                        Capriche nas perguntas abertas
+                                    </h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        Perguntas dissertativas (ex: <em>"Por que você gostaria de trabalhar aqui?"</em> ou <em>"Conte sua experiência com a ferramenta X"</em>) <strong>não alteram a nota da IA</strong>, mas são avaliadas <strong>100% por humanos</strong>. Respostas genéricas (<em>"porque a empresa é legal"</em>) ou preenchimento aleatório eliminam o candidato mesmo que ele esteja em 1º lugar no ranking. Demonstre que você realmente pesquisou sobre a empresa que está aplicando e seja claro com seu propósito e interesse em relação à vaga/posição.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- =========================================================== -->
+                <!-- 7. SEÇÃO 5 — CHECKLIST INTERATIVO PRÉ-CANDIDATURA           -->
+                <!-- =========================================================== -->
+                <section id="checklist" class="avoid-break scroll-mt-24">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Seção 04</span>
+                        <div class="h-px flex-1 bg-slate-200"></div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateDeep">
+                                Checklist para ficar no topo do ranking da Gupy
+                            </h2>
+                            <p class="text-sm text-slate-500 mt-4">
+                                Revise cada item antes de finalizar sua candidatura!
+                            </p>
+                        </div>
+
+                        <!-- Indicador de Progresso (Oculto na impressão) -->
+                        <div class="no-print flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0">
+                            <div class="text-xs font-semibold text-slate-600">
+                                Concluído: <span id="progress-text" class="text-emerald-700 font-bold">0/8</span>
+                            </div>
+                            <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="progress-bar" class="progress-fill h-full bg-emerald-600 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de 8 Itens -->
+                    <div class="checklist-list rounded-2xl border border-slate-200/90 divide-y divide-slate-100 bg-white overflow-hidden">
+                        
+                        <!-- Item 1 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-1" class="custom-checkbox hidden">
+                            <label for="chk-1" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Defini um <strong>foco único</strong> (cultura, cargo, setor e faixa salarial) para o meu perfil atual.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-2" class="custom-checkbox hidden">
+                            <label for="chk-2" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Removi experiências muito antigas ou irrelevantes que diluem meu foco atual.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-3" class="custom-checkbox hidden">
+                            <label for="chk-3" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Cadastrei todos os meus <strong>cursos relevantes, certificações e idiomas</strong> com instituição.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <!-- <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-4" class="custom-checkbox hidden">
+                            <label for="chk-4" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Atualizei meu <strong>CEP/localização</strong> corretamente (especialmente para vagas presenciais/híbridas).
+                                </span>
+                            </label>
+                        </div> -->
+
+                        <!-- Item 5 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-5" class="custom-checkbox hidden">
+                            <label for="chk-5" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Mapeiei e incorporei as <strong>palavras-chave exatas</strong> (e diferenciais verdadeiros) da descrição da vaga.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 6 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-6" class="custom-checkbox hidden">
+                            <label for="chk-6" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Verifiquei se o <strong>link do meu LinkedIn</strong> está correto, funcional e com perfil ativo.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 7 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-7" class="custom-checkbox hidden">
+                            <label for="chk-7" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Avaliei se tenho conexões/relacionamento na empresa para solicitar uma <strong>indicação</strong>.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Item 8 -->
+                        <div class="p-4 hover:bg-slate-50/70 transition-colors">
+                            <input type="checkbox" id="chk-8" class="custom-checkbox hidden">
+                            <label for="chk-8" class="flex items-start gap-3.5 cursor-pointer select-none">
+                                <span class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                    <svg class="check-icon w-3.5 h-3.5 text-white opacity-0 scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="item-text text-sm text-slate-700 leading-relaxed transition-colors">
+                                    Respondi todas as <strong>perguntas abertas</strong> com dedicação, pesquisa sobre a empresa e clareza de propósito.
+                                </span>
+                            </label>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="aula-completa" class="avoid-break">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="youtube-red text-xs font-bold uppercase tracking-widest">Seção 05</span>
+                        <div class="h-px flex-1 bg-slate-200"></div>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slateDeep mb-3">
+                        Assista à aula completa
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                        Confira a aula na íntegra e aprofunde os pontos deste resumo.
+                    </p>
+                    <div class="lesson-video rounded-2xl">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/FFOVW9Q9_kA"
+                            title="Aula completa: Hackeando a Gupy"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- 8. RODAPÉ EDITORIAL                                             -->
+            <!-- =============================================================== -->
+            <footer class="px-6 sm:px-12 py-6 bg-slate-50 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs font-medium text-slate-500"></p>
+
+                <a href="#topo" class="no-print inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-royal transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+                    </svg>
+                    Voltar ao topo
+                </a>
+            </footer>
+
+        </article>
+    </main>
+
+    <!-- Interações do documento -->
+    <script defer src="../js/document-interactions.js"></script>
+</body>
+</html>

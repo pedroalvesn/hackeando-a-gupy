@@ -1,0 +1,282 @@
+body {
+    background-color: #070b14;
+    color: #cbd5e1;
+    -webkit-font-smoothing: antialiased;
+}
+
+.document-sheet {
+    background: #0f172a;
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+::selection {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.bg-gradient-to-b {
+    background-image: linear-gradient(to bottom, rgba(30, 41, 59, 0.88), #0f172a) !important;
+}
+
+.bg-white,
+.bg-slate-50,
+.bg-slate-50\/70,
+.bg-slate-100 {
+    background-color: #172033 !important;
+}
+
+.bg-slate-200 {
+    background-color: #334155 !important;
+}
+
+.bg-slateDeep,
+.bg-slate-900 {
+    background-color: #020617 !important;
+}
+
+.bg-blue-50,
+.bg-blue-100\/80 {
+    background-color: #172a46 !important;
+}
+
+.bg-emerald-50,
+.bg-emerald-100\/80 {
+    background-color: #12352e !important;
+}
+
+.bg-amber-50,
+.bg-amber-100\/80 {
+    background-color: #3b321b !important;
+}
+
+.bg-purple-50,
+.bg-purple-100\/80 {
+    background-color: #31224a !important;
+}
+
+.border-slate-100,
+.border-slate-200,
+.border-slate-200\/80,
+.border-slate-300,
+.border-blue-100,
+.border-blue-200,
+.border-emerald-200,
+.border-amber-200,
+.border-purple-200 {
+    border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+.text-slateDeep,
+.text-slate-700,
+.text-slate-800,
+.text-slate-900 {
+    color: #e2e8f0 !important;
+}
+
+.text-slate-600,
+.text-slate-500 {
+    color: #aebad0 !important;
+}
+
+.text-slate-400,
+.text-slate-300 {
+    color: #7f8da4 !important;
+}
+
+.text-blue-950 {
+    color: #dbeafe !important;
+}
+
+.text-emerald-700 {
+    color: #6ee7b7 !important;
+}
+
+.text-amber-700 {
+    color: #fcd34d !important;
+}
+
+.text-purple-700 {
+    color: #c4b5fd !important;
+}
+
+.check-box {
+    border-color: #64748b !important;
+}
+
+.checklist-list > div:hover {
+    background-color: #24334a !important;
+}
+
+.myth-reality {
+    background: linear-gradient(135deg, #1b2940, #16233a) !important;
+    border: 1px solid rgba(96, 165, 250, 0.22) !important;
+}
+
+.myth-reality h3 {
+    color: #93c5fd !important;
+}
+
+.myth-reality-icon {
+    background-color: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+.myth-reality-copy {
+    color: #cbd5e1 !important;
+}
+
+.gold-rule {
+    background: linear-gradient(135deg, #202b44, #1a263b) !important;
+    border: 1px solid rgba(96, 165, 250, 0.22) !important;
+    border-left: 4px solid #60a5fa !important;
+    color: #dbeafe !important;
+}
+
+.gold-rule span {
+    color: #93c5fd !important;
+    font-weight: 700;
+}
+
+.gold-tip {
+    background: linear-gradient(135deg, #342d1f, #29271f) !important;
+    border: 1px solid rgba(251, 191, 36, 0.22) !important;
+    color: #f5e7bd !important;
+}
+
+.gold-tip strong {
+    color: #fcd34d !important;
+}
+
+.progress-fill {
+    width: 0%;
+}
+
+.lesson-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #020617;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.lesson-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.youtube-red {
+    color: #ff0000 !important;
+}
+
+/* Estilo customizado para checkbox interativo */
+.custom-checkbox:checked + label .check-box {
+    background-color: #059669;
+    border-color: #059669;
+}
+.custom-checkbox:checked + label .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+.custom-checkbox:checked + label .item-text {
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+/* Regras impecáveis para impressão / Salvar como PDF */
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm 12mm;
+    }
+    body {
+        background-color: #ffffff !important;
+        color: #1e293b !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .document-sheet {
+        background: #ffffff !important;
+        color: #1e293b !important;
+    }
+    .document-sheet .bg-white,
+    .document-sheet .bg-slate-50,
+    .document-sheet .bg-slate-100,
+    .document-sheet .bg-slate-50\/70,
+    .document-sheet .bg-blue-50,
+    .document-sheet .bg-emerald-50,
+    .document-sheet .bg-amber-50,
+    .document-sheet .bg-purple-50 {
+        background-color: #ffffff !important;
+    }
+    .document-sheet .text-slateDeep,
+    .document-sheet .text-slate-700,
+    .document-sheet .text-slate-800,
+    .document-sheet .text-slate-900 {
+        color: #0f172a !important;
+    }
+    .document-sheet .text-slate-600,
+    .document-sheet .text-slate-500,
+    .document-sheet .text-slate-400,
+    .document-sheet .text-slate-300 {
+        color: #475569 !important;
+    }
+    .myth-reality {
+        background: #eff6ff !important;
+        border-color: #bfdbfe !important;
+    }
+    .myth-reality h3,
+    .myth-reality-icon {
+        color: #1d4ed8 !important;
+    }
+    .myth-reality-icon {
+        background-color: #dbeafe !important;
+    }
+    .myth-reality-copy {
+        color: #334155 !important;
+    }
+    .gold-rule {
+        background: #eff6ff !important;
+        border-color: #bfdbfe !important;
+        border-left-color: #2563eb !important;
+        color: #334155 !important;
+    }
+    .gold-rule span {
+        color: #1d4ed8 !important;
+    }
+    .gold-tip {
+        background: #fffbeb !important;
+        border-color: #fde68a !important;
+        color: #78350f !important;
+    }
+    .gold-tip strong {
+        color: #92400e !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .document-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+    }
+    .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .print-break-before {
+        break-before: page;
+        page-break-before: always;
+    }
+    /* Garante que o texto do checklist fique legível no papel mesmo se marcado */
+    .custom-checkbox:checked + label .item-text {
+        text-decoration: none;
+        color: #1e293b;
+    }
+}
