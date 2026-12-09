@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/html/resumo_de_aula_dominando_a_gupy.html"
+    }
+  ]
+}
